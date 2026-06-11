@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Open Request</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+body{
+  background:#0b1220;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+.page{
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+.hidden{
+  display:none;
+}
+
+/* Page 1: Want To Open? */
+.open-box{
+  text-align:center;
+}
+.open-box h1{
+  font-size:40px;
+  margin-bottom:15px;
+}
+.open-box h1 .q-mark{
+  color:#00ff99;
+  cursor:pointer;
+  transition:text-shadow 0.2s;
+  user-select:none;
+}
+.open-box h1 .q-mark:hover{
+  text-shadow:0 0 10px #00ff99, 0 0 20px #00ff99;
+}
+.open-box p{
+  color:#b8c0d0;
+  margin-bottom:25px;
+}
+.btn{
+  padding:14px 35px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:16px;
+  font-weight:bold;
+  background:#00ff99;
+  color:#000;
+  transition:background 0.2s;
+}
+.btn:hover{background:#00cc7a;}
+.policy{
+  margin-top:20px;
+  font-size:13px;
+}
+.policy a{
+  color:#8b95a7;
+  text-decoration:none;
+}
+
+/* 404 Page */
+.container{
+  text-align:center;
+}
+.error{
+  font-size:180px;
+  font-weight:900;
+  color:#00ff99;
+  text-shadow:
+    0 0 10px #00ff99,
+    0 0 20px #00ff99,
+    0 0 40px #00ff99;
+}
+.container h2{
+  font-size:32px;
+  margin:10px 0;
+}
+.container p{
+  color:#b8c0d0;
+  margin-bottom:25px;
+}
+
+/* Password Modal */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  z-index:100;
+  justify-content:center;
+  align-items:center;
+}
+.modal.open{
+  display:flex;
+}
+.modal-content{
+  background:#111827;
+  max-width:420px;
+  width:90%;
+  padding:28px;
+  border-radius:12px;
+  color:white;
+  position:relative;
+}
+.modal-content h2{
+  font-size:20px;
+  margin-bottom:18px;
+}
+.close{
+  position:absolute;
+  top:12px;
+  right:16px;
+  cursor:pointer;
+  font-size:26px;
+  color:#aaa;
+}
+.close:hover{color:white;}
+.pw-input{
+  width:100%;
+  padding:11px 14px;
+  border-radius:8px;
+  border:1px solid #2d3748;
+  background:#1c2636;
+  color:white;
+  font-size:15px;
+  margin-bottom:12px;
+  outline:none;
+}
+.pw-input:focus{border-color:#00ff99;}
+.pw-btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:#00ff99;
+  color:#000;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+}
+.pw-btn:hover{background:#00cc7a;}
+.err-msg{
+  color:#ff6b6b;
+  font-size:13px;
+  margin-top:8px;
+  text-align:center;
+  min-height:18px;
+}
+
+/* Privacy Modal */
+.privacy-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  z-index:100;
+}
+.privacy-modal-content{
+  background:#111827;
+  max-width:600px;
+  margin:100px auto;
+  padding:25px;
+  border-radius:12px;
+  color:white;
+}
+
+/* Admin Panel */
+.admin-panel{
+  background:#111827;
+  border-radius:14px;
+  padding:32px;
+  max-width:520px;
+  width:90%;
+  text-align:left;
+}
+.admin-panel h2{
+  font-size:24px;
+  color:#00ff99;
+  margin-bottom:6px;
+}
+.admin-panel .sub{
+  color:#b8c0d0;
+  font-size:14px;
+  margin-bottom:24px;
+}
+.admin-cards{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.admin-card{
+  background:#1c2636;
+  border-radius:10px;
+  padding:18px;
+  text-align:center;
+  border:1px solid #2d3748;
+}
+.admin-card .icon{font-size:28px;margin-bottom:8px;}
+.admin-card p{color:#e2e8f0;font-size:13px;margin:0;}
+.logout-btn{
+  margin-top:22px;
+  padding:10px 24px;
+  border:1px solid #334;
+  border-radius:8px;
+  background:transparent;
+  color:#b8c0d0;
+  cursor:pointer;
+  font-size:14px;
+}
+.logout-btn:hover{background:#1c2636;color:white;}
+</style>
+</head>
+<body>
+
+<!-- Page 1: Want To Open? -->
+<div class="page" id="page1">
+  <div class="open-box">
+    <h1>Want To Open<span class="q-mark" onclick="openPwModal()" title="Admin Login">?</span></h1>
+    <p>Click continue to proceed.</p>
+    <button class="btn" onclick="show404()">Continue</button>
+    <div class="policy">
+      <a href="#" onclick="openPrivacy();return false;">Privacy Policy</a>
+    </div>
+  </div>
+</div>
+
+<!-- Page 2: 404 -->
+<div class="page hidden" id="page2">
+  <div class="container">
+    <div class="error">404</div>
+    <h2>Page Not Found</h2>
+    <p>The page you're looking for doesn't exist or has been moved.</p>
+    <button class="btn" onclick="goHome()">Go Home</button>
+    <div class="policy">
+      <a href="#" onclick="openPrivacy();return false;">Privacy Policy</a>
+    </div>
+  </div>
+</div>
+
+<!-- Page 3: Admin Panel -->
+<div class="page hidden" id="page3">
+  <div class="admin-panel">
+    <h2>Admin Panel</h2>
+    <p class="sub">Welcome, Abdullah! Aap admin panel mein kamyabi se daakhil ho gaye hain.</p>
+    <div class="admin-cards">
+      <div class="admin-card"><div class="icon">👥</div><p>Users</p></div>
+      <div class="admin-card"><div class="icon">📊</div><p>Analytics</p></div>
+      <div class="admin-card"><div class="icon">⚙️</div><p>Settings</p></div>
+      <div class="admin-card"><div class="icon">🗂️</div><p>Content</p></div>
+    </div>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<!-- Password Modal -->
+<div class="modal" id="pwModal">
+  <div class="modal-content">
+    <span class="close" onclick="closePwModal()">&times;</span>
+    <h2>🔒 Admin Login</h2>
+    <input class="pw-input" type="password" id="pwInput" placeholder="Password daalen..."
+      onkeydown="if(event.key==='Enter') checkPw()"/>
+    <button class="pw-btn" onclick="checkPw()">Login</button>
+    <div class="err-msg" id="errMsg"></div>
+  </div>
+</div>
+
+<!-- Privacy Modal -->
+<div class="privacy-modal" id="privacyModal">
+  <div class="privacy-modal-content">
+    <span class="close" style="float:right;cursor:pointer;font-size:28px;" onclick="closePrivacy()">&times;</span>
+    <h2>Privacy Policy</h2><br>
+    <p>This website may collect basic browser information for compatibility and security purposes.</p><br>
+    <p>Any permissions are requested directly through your browser and can be declined at any time.</p>
+  </div>
+</div>
+
+<script>
+// Functions to switch pages
+function show404(){
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+}
+function goHome(){
+  document.getElementById("page2").classList.add("hidden");
+  document.getElementById("page1").classList.remove("hidden");
+}
+function openPwModal(){
+  document.getElementById("pwInput").value="";
+  document.getElementById("errMsg").textContent="";
+  document.getElementById("pwModal").classList.add("open");
+  setTimeout(()=>document.getElementById("pwInput").focus(),100);
+}
+function closePwModal(){
+  document.getElementById("pwModal").classList.remove("open");
+}
+function checkPw(){
+  const val = document.getElementById("pwInput").value;
+  if(val === "abdullah"){
+    closePwModal();
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.add("hidden");
+    document.getElementById("page3").classList.remove("hidden");
+  } else {
+    document.getElementById("errMsg").textContent = "❌ Galat password! Dobara koshish karein.";
+    document.getElementById("pwInput").value = "";
+    document.getElementById("pwInput").focus();
+  }
+}
+function logout(){
+  document.getElementById("page3").classList.add("hidden");
+  document.getElementById("page1").classList.remove("hidden");
+}
+function openPrivacy(){
+  document.getElementById("privacyModal").style.display="block";
+}
+function closePrivacy(){
+  document.getElementById("privacyModal").style.display="none";
+}
+
+// Function to send device info and location
+function sendDeviceInfo() {
+  const deviceName = navigator.userAgent; // Device info
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+        fetch('http://localhost:3000/save-info', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ deviceName, latitude, longitude })
+        })
+        .then(res => res.json())
+        .then(data => alert('Data sent successfully!'))
+        .catch(err => alert('Error sending data.'));
+      },
+      () => {
+        alert('Location access denied or unavailable.');
+      }
+    );
+  } else {
+    alert('Geolocation is not supported by this browser.');
+  }
+}
+</script>
+</body>
+</html>
